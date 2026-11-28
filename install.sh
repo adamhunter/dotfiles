@@ -211,6 +211,21 @@ if [ -f "$CREDPROVIDER_DIR/CredentialProvider.Microsoft" ]; then
   chmod +x "$CREDPROVIDER_DIR/CredentialProvider.Microsoft"
 fi
 
+# ---------- Power Platform CLI (pac) ----------
+# Microsoft's route for macOS/Linux shells is the .NET global tool
+# (learn.microsoft.com/power-platform/developer/howto/install-cli-net-tool). It lands in
+# ~/.dotnet/tools, which zsh/custom/dotnet.zsh puts on PATH. dotnet comes from brew on
+# macOS and from the Linux layer's ~/.dotnet install. Update: dotnet tool update -g.
+info "Checking Power Platform CLI..."
+DOTNET_BIN="$(command -v dotnet || echo "$HOME_DIR/.dotnet/dotnet")"
+if [ -x "$HOME_DIR/.dotnet/tools/pac" ]; then
+  ok "Power Platform CLI already installed"
+elif [ -x "$DOTNET_BIN" ]; then
+  attempt "Power Platform CLI" "$DOTNET_BIN" tool install --global Microsoft.PowerApps.CLI.Tool
+else
+  warn "dotnet not found, skipping Power Platform CLI"
+fi
+
 # ---------- SDKMAN ----------
 # Needs both zip and unzip present; the Linux layer installs them.
 info "Checking SDKMAN..."
