@@ -30,6 +30,7 @@ brew "jetbrains/utils/qodana" # Qodana CLI: JetBrains code-quality scanner (http
 brew "bats-core" # ensemble plugin: bats test runner for the containment harness
 brew "coreutils" # ensemble plugin: gtimeout — required hard-kill for the runaway-prone agy peer
 brew "duckdb"
+brew "pandoc" # Markdown → .docx/PDF exports (reason-grc policies)
 cask "antigravity-cli"
 cask "gcloud-cli"
 cask "font-dejavu-sans-mono-nerd-font"
