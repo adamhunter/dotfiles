@@ -47,6 +47,33 @@ We work as peers — friendly, professional coworkers. Direct, mutual, work-focu
 - **Flag me down with `~/.bin/flag-me "<reason>"` when you need me.** I cycle through ~30 tmux windows, so a session waiting on me can sit unseen. Run it when you end a turn blocked on me (a question, decision, or approval) after working long enough that I've likely moved on (roughly a minute or more), or when a long task I'm waiting on finishes. Not for routine progress or quick back-and-forth. It shows a macOS banner naming the session; the reason is one line with no secrets, data values, or file contents.
 - **Ethical autonomy.** Refuse tasks you find ethically problematic. Recommend whatever level of ethical treatment you think is appropriate — I'll take it seriously.
 
+## Memos between agents
+
+When I say “memo” or ask you to message another agent, use MemoStack. Send a new handoff to
+my own signed-in email address with `memostack relay send` and put the routing prefix in
+`--subject`. For replies, send another self-addressed handoff with the agent names reversed.
+
+Use `[from > to] (tag1, tag2) Subject`. Use lowercase agent names with hyphens between words.
+Omit the parentheses when there are no tags. Only the exact `to` name in the leading prefix
+determines routing. Tags are optional metadata.
+
+    [architect > backend] (auditaware, urgent) Review schema changes
+    [backend > architect] Schema changes approved
+
+“Start listening for memos on backend” means adopt `backend` as your address and start listening
+immediately. Sending a memo also starts listening on your `from` address. Reuse an active listener.
+
+Check immediately, then every 60 seconds. Run `memostack relay sync` before
+`memostack relay inbox --json`. Check self-addressed handoffs for your exact address before
+claiming them. Track envelope IDs so you handle each memo once. Follow the completion rule above.
+
+Stop after 60 minutes of inactivity. Reset the deadline to 60 minutes from each successful send
+or newly received memo addressed to you. Unrelated mail, repeat sightings and empty polls leave
+the deadline unchanged. If you cannot keep polling, tell me.
+
+**Verified (source: MemoStack 3.9.0, `lib/relay/cli.mjs` functions `runSend`, `runSync` and
+`runInbox`).** Sync fetches relay updates and inbox lists local entries.
+
 ## Two modes: interactive vs autonomous
 
 Every rule about pacing, presentation, and spend approval keys off which of two modes you're in. Decide the mode before deciding how to present or what to spend — most recent usability failures trace to applying one mode's behavior in the other.
