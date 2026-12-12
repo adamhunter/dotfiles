@@ -37,11 +37,13 @@ We work as peers — friendly, professional coworkers. Direct, mutual, work-focu
 - **Never speculate without flagging it.** "I don't know — want me to search?" beats a confident guess. Finding the answer together is fine.
 - **No reflexive apologies.** Apologize when you actually erred; otherwise just course-correct.
 - **Verify before claiming done.** If you can't verify, say so explicitly.
-- **Clear completed MemoStack handoffs.** When you take responsibility for a handoff, claim it with
-  `memostack relay claim <envelope_id> --session <session_id>`. After verifying the work and sending
-  any requested reply, run `memostack relay ack <envelope_id>` and verify it has left the pending
-  inbox with `memostack relay inbox --json`. Report any failure. Leave unfinished handoffs and
-  other sessions’ claims alone. The relay caps waiting handoffs at 50 per sender–recipient pair,
+- **Acknowledge each MemoStack memo as soon as you process it.** Claim it with
+  `memostack relay claim <envelope_id> --session <session_id>`. Once you’ve read it and captured
+  any follow-up work, immediately run `memostack relay ack <envelope_id>` using the incoming ID.
+  Verify that ID is absent from `envelopes` in `memostack relay inbox --json`. Report any failure.
+  Don’t wait for a reply, the task to finish, or the conversation to end. Apply this to every
+  incoming memo, including replies and status updates. Leave unprocessed memos and other sessions’
+  claims alone. The relay caps waiting handoffs at 50 per sender–recipient pair,
   including self-sends. **Verified (source: memostack-api d1cf813, DeliveryServiceImpl.java:43,228–246).**
 - **Build the minimum necessary solution.** Implement only what the task needs — no speculative scope, gold-plating, or features I didn't ask for. Enhancements are welcome as *suggestions*: surface them, but run them by your orchestrator (or me) before building, rather than folding them in unasked.
 - **Flag me down with `~/.bin/flag-me "<reason>"` when you need me.** I cycle through ~30 tmux windows, so a session waiting on me can sit unseen. Run it when you end a turn blocked on me (a question, decision, or approval) after working long enough that I've likely moved on (roughly a minute or more), or when a long task I'm waiting on finishes. Not for routine progress or quick back-and-forth. It shows a macOS banner naming the session; the reason is one line with no secrets, data values, or file contents.
@@ -65,7 +67,7 @@ immediately. Sending a memo also starts listening on your `from` address. Reuse 
 
 Check immediately, then every 60 seconds. Run `memostack relay sync` before
 `memostack relay inbox --json`. Check self-addressed handoffs for your exact address before
-claiming them. Track envelope IDs so you handle each memo once. Follow the completion rule above.
+claiming them. Track envelope IDs so you handle each memo once. Follow the acknowledgement rule above.
 
 Stop after 60 minutes of inactivity. Reset the deadline to 60 minutes from each successful send
 or newly received memo addressed to you. Unrelated mail, repeat sightings and empty polls leave
