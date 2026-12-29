@@ -174,6 +174,13 @@ else
   ok "uv already installed"
 fi
 
+# Keep local Codex settings intact while reducing terminal redraws over SSH.
+if PATH="$LOCAL_BIN:$PATH" uv run --no-project "$DOTFILES/install/codex-config.py" "$HOME_DIR/.codex/config.toml"; then
+  ok "Codex animations disabled"
+else
+  warn "Could not disable Codex animations — check uv and ~/.codex/config.toml"
+fi
+
 # ---------- GAM (Google Workspace admin CLI) ----------
 # Official gam7 PyPI package, installed isolated via uv (no brew formula
 # exists; the curl installer prompts interactively). Binary lands in
