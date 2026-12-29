@@ -33,6 +33,7 @@ APT_PACKAGES=(
   jq                # claude/statusline-command.sh parses its stdin with this
   shellcheck        # actionlint shells out to it
   bats              # ensemble plugin: bats test runner for the containment harness
+  bubblewrap        # codex's Linux sandbox (bwrap); macOS uses Seatbelt, no package
   pandoc            # Markdown → .docx/PDF exports (reason-grc policies)
 )
 
